@@ -55,7 +55,19 @@ class SpamDetectorModel:
         ))
 
 
-    def predict(self, message):
+    def predict(self, message, threshold=0.4):
         """
             Predicts the message type that is it spam or not.
         """
+        probabilities = self.model.predict_proba([message])[0]
+
+        spam_index = list(self.model.classes_).index("spam")
+
+        spam_probability = probabilities[spam_index]
+
+        prediction = "spam" if spam_probability >= threshold else "ham"
+
+        return {
+            "prediction": prediction,
+            "spam_probability": float(spam_probability)
+        }
