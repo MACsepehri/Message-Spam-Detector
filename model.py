@@ -39,9 +39,17 @@ class SpamDetectorModel:
 
 
     def model_accuracy(self):
+        """
+            Return's the model accuracy score from X_test and y_test
+        """
+
         return self.model.score(self.X_test, self.y_test)
 
     def evaluate(self):
+        """
+            Print's two values using classification_report and confusion_matrix functions from sklearn.metrics
+        """
+        
         predictions = self.model.predict(self.X_test)
 
         print(classification_report(
@@ -59,12 +67,10 @@ class SpamDetectorModel:
         """
             Predicts the message type that is it spam or not.
         """
+
         probabilities = self.model.predict_proba([message])[0]
-
         spam_index = list(self.model.classes_).index("spam")
-
         spam_probability = probabilities[spam_index]
-
         prediction = "spam" if spam_probability >= threshold else "ham"
 
         return {
